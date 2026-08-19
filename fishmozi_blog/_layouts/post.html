@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="prose-wrap">
+  <header class="post-header">
+    <div class="post-header-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%m月%d日" }}</time>
+      {% if page.tags.size > 0 %}
+        · {% for tag in page.tags %}{{ tag }}{% unless forloop.last %} / {% endunless %}{% endfor %}
+      {% endif %}
+      {% assign words = content | strip_html | size %}
+      · 约 {{ words | divided_by: 400 | at_least: 1 }} 分钟阅读
+    </div>
+    <h1 class="post-header-title">{{ page.title }}</h1>
+    <hr class="post-header-rule">
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <a href="{{ '/' | relative_url }}">← 返回首页</a>
+    {% if site.github_username %}
+      <a href="https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io/edit/main/{{ page.path }}" target="_blank" rel="noopener">在 GitHub 上编辑此文 →</a>
+    {% endif %}
+  </footer>
+</article>

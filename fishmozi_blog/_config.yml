@@ -1,0 +1,39 @@
+title: 你的博客名称
+description: 一句话描述这个博客是关于什么的
+author: 你的名字
+email: your-email@example.com
+url: "https://yourusername.github.io"
+baseurl: ""
+
+# 社交链接（不需要的留空即可）
+github_username: yourusername
+twitter_username: ""
+email_address: your-email@example.com
+
+# 每页显示的文章数
+paginate: 6
+paginate_path: "/page:num/"
+
+markdown: kramdown
+kramdown:
+  syntax_highlighter: rouge
+highlighter: rouge
+
+permalink: /:year/:month/:day/:title/
+
+plugins:
+  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

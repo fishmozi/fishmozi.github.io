@@ -1,0 +1,25 @@
+---
+layout: default
+title: 归档
+permalink: /archive/
+---
+<div class="prose-wrap">
+  <h1 class="page-title">归档</h1>
+
+  {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in posts_by_year %}
+    <h2 style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.06em; color: var(--ink-soft); margin-top: 2.5rem; text-transform: uppercase;">{{ year.name }}</h2>
+    <ul style="list-style: none; padding: 0; margin: 1rem 0;">
+      {% for post in year.items %}
+        <li style="display: flex; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line-soft);">
+          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap;">{{ post.date | date: "%m-%d" }}</span>
+          <a href="{{ post.url | relative_url }}" style="text-decoration: none; color: var(--ink);">{{ post.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+
+  {% if site.posts.size == 0 %}
+    <p class="empty-state">还没有文章。</p>
+  {% endif %}
+</div>
